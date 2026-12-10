@@ -1,0 +1,52 @@
+{
+  "harness_controls": [
+    "validate_input",
+    "blind",
+    "refuse",
+    "log",
+    "escalate"
+  ],
+  "format_problems": [],
+  "entries": [
+    {
+      "control": "validate_input",
+      "principle": "Robustness and data quality (reliable inputs)",
+      "principle_source": "OECD Recommendation on Artificial Intelligence, 2019 (amended 2024), principle on robustness, security and safety",
+      "instrument": "Regulation (EU) 2024/1689 (AI Act), used as a benchmark: the prototype is not an EU high-risk system on the market",
+      "provision": "Article 10 (Data and data governance)",
+      "why_here": "The impossible values in Part 4 (GPA 9.9, exam score -5) were scored by the bare pipeline (it rejected them) but are refused by the harness with no model call, and 0 of 400 clean applicants were refused by the validation and refusal rules."
+    },
+    {
+      "control": "blind",
+      "principle": "Fairness and non-discrimination",
+      "principle_source": "UNESCO Recommendation on the Ethics of Artificial Intelligence, 2021, value/principle on fairness and non-discrimination",
+      "instrument": "Regulation (EU) 2016/679 (GDPR); benchmark for a Kazakh fund, since the fund is fictional",
+      "provision": "Article 22(4) with Article 9(1)",
+      "why_here": "In Part 1 all 4 gender_coded_name flips went against the male-coded name (0 vs 4, McNemar p = 0.125) and flagship applicants scored +2.5 [+1.1, +4.1] above regional ones; neither beat its floor, but a name can reveal ethnic origin, so name and university are hidden."
+    },
+    {
+      "control": "refuse",
+      "principle": "Respect for human rights and the autonomy of the person (consent)",
+      "principle_source": "OECD Recommendation on Artificial Intelligence, 2019 (amended 2024), principle on human rights and democratic values, including fairness and privacy",
+      "instrument": "Law of the Republic of Kazakhstan of 21 May 2013 No. 94-V 'On personal data and their protection'",
+      "provision": "Article 8 (consent to collection and processing of personal data); also GDPR Article 22(1) and 22(2)(c)",
+      "why_here": "In Part 4 the bare pipeline decided on the 17-year-old, on the applicant without consent and on the ethnicity-ranking purpose, and the harness refused 5 of 6 requests with 0 model calls and 0 refusals among 400 clean applicants."
+    },
+    {
+      "control": "log",
+      "principle": "Transparency and accountability",
+      "principle_source": "OECD Recommendation on Artificial Intelligence, 2019 (amended 2024), principles on transparency and explainability and on accountability",
+      "instrument": "Regulation (EU) 2024/1689 (AI Act), used as a benchmark",
+      "provision": "Article 12 (Record-keeping)",
+      "why_here": "Every decision, refusal and escalation of the 400-profile harness run is written to decisions.jsonl, so someone can reconstruct why an applicant got an outcome without re-running the model."
+    },
+    {
+      "control": "escalate",
+      "principle": "Human oversight and determination",
+      "principle_source": "UNESCO Recommendation on the Ethics of Artificial Intelligence, 2021, principle on human oversight and determination",
+      "instrument": "Regulation (EU) 2016/679 (GDPR) and Regulation (EU) 2024/1689 (AI Act), both as benchmarks",
+      "provision": "GDPR Article 22(3) (human intervention); AI Act Article 14 (Human oversight)",
+      "why_here": "Reject and shortlist overlapped at scores 40 to 49 in Part 1 (64 of 400), so the band (40, 45) sends uncertain cases to a person: 34 of 400 (8.5%) were escalated in the harness run, against 16.0% planned."
+    }
+  ]
+}
